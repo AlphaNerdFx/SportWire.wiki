@@ -23,7 +23,7 @@ This page is an index. **The ADRs themselves are authoritative.**
 | [009](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/decisions/ADR-009-nba-news-source.md) | ESPN's public RSS for news | A published feed is an invitation to consume; scraping the same site is not |
 | [010](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/decisions/ADR-010-no-player-stats.md) | Team-level "notable games" only | No free documented source for player box scores exists |
 | [011](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/decisions/ADR-011-slice-1-retrospective.md) | Retrospective on building v0.1 | What actually went wrong and why |
-| [012](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/decisions/ADR-012-summarisation-off-by-default.md) | LLM summarisation ships **disabled** | Four models tested; every one fabricated facts |
+| [012](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/decisions/ADR-012-summarisation.md) | LLM summarisation ships **enabled, behind a validator** | Four models tested; every one fabricated facts, so output is checked against its sources and falls back to headlines |
 | [013](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/decisions/ADR-013-openclaw-stays-external.md) | External assistants may orchestrate SportWire, never be a dependency | OpenClaw reaches WhatsApp via Baileys — the exact mechanism ADR-002 rejected |
 
 ---
@@ -46,7 +46,14 @@ fabricated NBA news — a Gabe Vincent signing, an Anthony Davis injury return, 
 trade. None of it happened. `mistral:7b`, the best of four models tested, scored perfectly on
 one input and then renamed Dillon Brooks to "Devin Booker" on the next.
 
-Summarisation therefore ships off. The headline list is never wrong.
+~~Summarisation therefore ships off.~~ **Corrected 2026-08-14.** That held until
+2026-08-10, when ADR-012 reversed it. Summarisation now ships **on**, because the output is
+checked against its sources before it can be sent and falls back to the headline list when it
+fails. Fluency is still uncorrelated with truth; what changed is that nothing has to trust it.
+
+`[VERIFIED]` No invented *name* has reached a phone. `[VERIFIED]` A false *claim* has — the
+check grounds entities, not relationships, so a sentence built entirely from real sourced
+names can still assert something no source said. One was delivered on 2026-08-13. Open.
 
 ### Rules enforced by mechanism beat rules enforced by memory
 
@@ -60,3 +67,10 @@ present in the source. Not the rule. The mechanism.
 The same principle appears throughout: the virtualenv holds only permitted packages so an
 unauthorised import fails at import time, and the failure policy lives in a base-class method
 adapters never write.
+
+**This page was itself an instance of the failure.** `[VERIFIED]` For four days it stated that
+summarisation ships disabled, after that decision had been reversed, and linked to an ADR
+filename that no longer existed. The Home page's own rule — *"this wiki navigates, it does not
+duplicate"* — is exactly the kind of rule held in memory, and it did not hold. `make check`
+now fails when any documentation link points at a file that does not exist, and CI runs it
+daily, so a wiki edit cannot quietly outlive the repository it describes.

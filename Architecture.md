@@ -74,10 +74,15 @@ permanently and silently.
 | Postgres, an ORM, migrations | SQLite is a file with full SQL. Workload is tens of rows |
 | Embeddings / vector search | Measured: no real near-duplicate pair exists to catch |
 | async | A synchronous run takes about a second |
-| LLM summarisation *(built, disabled)* | Every local model tested invented player names |
 
 Each of these was in the previous version of this project, and none of them ever delivered a
 message.
+
+**LLM summarisation used to appear in that table** as *built, disabled*. `[VERIFIED]` It has
+shipped **enabled** since 2026-08-10 (ADR-012). Every local model tested did invent player
+names, which is why it is wrapped: `processing/validate.py` checks every proper name and
+figure in the generated text against the source articles, retries, and falls back to the plain
+headline list when nothing passes. The model is not trusted; the check is.
 
 ## Where things live
 

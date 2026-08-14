@@ -4,6 +4,7 @@
 - [Getting Started](Getting-Started)
 - [Architecture](Architecture)
 - [Decisions](Decisions)
+- [Testing](Testing)
 
 ### In the repository
 
