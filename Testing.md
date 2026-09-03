@@ -100,5 +100,5 @@ that can be edited in a browser — a wiki-only change triggers nothing otherwis
 other, and the project needs both.
 
 Full detail in
-[`SESSION.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/SESSION.md) §8 and
-[`TASKS.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/TASKS.md).
+[`SESSION.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/sessions/SESSION.md) §8 and
+[`TASKS.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/planning/TASKS.md).

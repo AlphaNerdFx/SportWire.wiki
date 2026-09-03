@@ -18,7 +18,7 @@ the evidence behind it.
 | Run it yourself | [Getting Started](Getting-Started) |
 | Understand how it works | [Architecture](Architecture) |
 | Know why something was built that way | [Decisions](Decisions) |
-| Run it unattended | [`docs/SCHEDULING.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/SCHEDULING.md) |
+| Run it unattended | [`docs/SCHEDULING.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/reference/SCHEDULING.md) |
 | Contribute | [`CONTRIBUTING.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/CONTRIBUTING.md) |
 | See how it is tested | [Testing](Testing) |
 
@@ -59,7 +59,7 @@ Real, documented, and deliberately not hidden:
   counted over one soak, and that count mixes code versions. An earlier "~84%" came from a
   single sitting and is not supported.
 
-Full detail in [`SESSION.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/SESSION.md).
+Full detail in [`SESSION.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/sessions/SESSION.md).
 
 ## Why the documentation is like this
 
@@ -71,5 +71,5 @@ end.
 Everything here therefore carries an evidence tag — `[VERIFIED]`, `[INFERRED]` or
 `[UNKNOWN]` — and `[UNKNOWN]` is an acceptable answer. See
 [`CLAUDE.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/CLAUDE.md) for the rule and
-[`docs/AUDIT.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/AUDIT.md) for the
+[`docs/AUDIT.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/history/AUDIT.md) for the
 audit that established what the old code actually did.

@@ -66,7 +66,7 @@ Note this affects **games only**. News is always current — RSS has no date par
 
 ## 6. Run it unattended
 
-See [`docs/SCHEDULING.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/SCHEDULING.md)
+See [`docs/SCHEDULING.md`](https://github.com/AlphaNerdFx/SportWire/blob/main/docs/reference/SCHEDULING.md)
 for cron and Windows Task Scheduler, both with working commands.
 
 Before trusting a schedule, run it the way the scheduler will — from a different directory:
